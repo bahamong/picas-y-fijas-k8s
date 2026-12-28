@@ -52,6 +52,8 @@ export default defineConfig(({ mode }) => {
   const servidor = !!env.VITE_SERVIDOR
   return {
     base: './',
+    // Como GitHub Pages: si falta un archivo responde 404, no la portada.
+    appType: 'mpa',
     plugins: [
       preact(),
       politica(env.VITE_RELEVOS),
@@ -66,7 +68,8 @@ export default defineConfig(({ mode }) => {
         },
       },
     ],
-    build: { target: 'es2022', assetsInlineLimit: 0, modulePreload: { polyfill: false } },
+    // Una sola hoja de estilos: va dentro del HTML (herramientas/portada.mjs) y ninguna parte la pide aparte.
+    build: { target: 'es2022', assetsInlineLimit: 0, cssCodeSplit: false, modulePreload: { polyfill: false } },
     worker: { format: 'es' },
     server: servidor ? { proxy: { '^/(login|juego|salud)': 'http://localhost:8000' } } : {},
     test: { include: ['pruebas/**/*.test.ts'] },

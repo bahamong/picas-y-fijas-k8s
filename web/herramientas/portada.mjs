@@ -27,6 +27,9 @@ const html = antes
 if (!html.includes('<style>') || !html.includes('Picas y fijas</h1>')) throw new Error('No se pudo dibujar la portada')
 writeFileSync(pagina, html)
 
+const quienLaPide = readdirSync(join(destino, 'assets')).filter((f) => f.endsWith('.js') && readFileSync(join(destino, 'assets', f), 'utf8').includes(hoja))
+if (quienLaPide.length) throw new Error(`Todavía piden ${hoja}: ${quienLaPide.join(', ')}`)
+
 // La hoja suelta ya no se usa: se quita también de la lista del service worker.
 rmSync(join(destino, 'assets', hoja))
 try {
