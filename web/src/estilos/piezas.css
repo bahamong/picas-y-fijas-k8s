@@ -33,10 +33,6 @@
   min-width: 192px;
   font-size: 20px;
 }
-.boton:active,
-.tecla:active {
-  transform: translateY(1px);
-}
 .enlace {
   display: inline-flex;
   align-items: center;
@@ -395,16 +391,5 @@
   *::after {
     animation: none !important;
     transition: none !important;
-  }
-}
-@media (hover: hover) {
-  .boton.suave:hover,
-  .tecla:hover,
-  .casilla:hover {
-    border-color: var(--tinta);
-  }
-  .tecla:hover {
-    background: var(--cuadro);
-    border-color: var(--trazo);
   }
 }

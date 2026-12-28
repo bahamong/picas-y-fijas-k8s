@@ -101,11 +101,6 @@
   word-spacing: 0.22em;
   color: var(--tinta);
 }
-.modos a:hover strong {
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 7px;
-}
 mark {
   padding: 1px 5px;
   margin-left: -5px;

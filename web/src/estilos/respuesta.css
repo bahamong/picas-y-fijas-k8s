@@ -1,0 +1,128 @@
+/*
+ * Cómo responde lo que se puede tocar.
+ * Al pasar el cursor: un recuadro leve. Al hacer clic: color de resaltador, que se desvanece al soltar.
+ */
+.boton,
+.tecla,
+.casilla,
+.enlace,
+.tema,
+.volver,
+.mi-numero,
+.interruptor,
+.pie-pagina a,
+.lista-retos a,
+.modos a::before,
+.opciones span,
+.nota summary,
+p a {
+  transition:
+    background-color 0.3s ease-out,
+    border-color 0.3s ease-out,
+    box-shadow 0.3s ease-out,
+    color 0.3s ease-out;
+}
+[data-cambiando] *,
+[data-cambiando] *::before {
+  transition: none !important;
+}
+
+/* Lo que es solo texto necesita aire para que el recuadro no lo apriete. No mueve nada de su sitio. */
+.enlace,
+.tema,
+.mi-numero,
+.interruptor,
+.pie-pagina a,
+.lista-retos a,
+.nota summary {
+  padding-inline: 8px;
+  margin-inline: -8px;
+  border-radius: 3px;
+}
+.lista-retos a {
+  padding-block: 6px;
+}
+.volver,
+p a {
+  border-radius: 3px;
+}
+.modos a {
+  position: relative;
+  isolation: isolate;
+}
+.modos a::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 5px -8px;
+  border-radius: 3px;
+}
+.boton[aria-disabled='true'],
+.opciones input:checked {
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .boton:not(.fuerte, [aria-disabled='true'], [aria-pressed='true']):hover,
+  .tecla:hover,
+  .casilla:hover,
+  .enlace:hover,
+  .tema:hover,
+  .volver:hover,
+  .mi-numero:hover,
+  .interruptor:hover,
+  .pie-pagina a:hover,
+  .lista-retos a:hover,
+  .modos a:hover::before,
+  .nota summary:hover,
+  .opciones input:not(:checked):hover + span {
+    background-color: var(--roce);
+    box-shadow: inset 0 0 0 1.5px var(--trazo);
+  }
+  .boton:not(.fuerte, [aria-disabled='true']):hover {
+    border-color: var(--tinta);
+  }
+  .casilla[aria-pressed='true']:hover {
+    box-shadow:
+      inset 0 -5px 0 var(--fija),
+      inset 0 0 0 1.5px var(--trazo);
+  }
+  /* El botón principal ya es oscuro: el recuadro va por fuera. */
+  .boton.fuerte:not([aria-disabled='true']):hover {
+    box-shadow:
+      0 0 0 3px var(--fondo),
+      0 0 0 4.5px var(--tinta);
+  }
+  p a:not(.boton, .enlace):hover {
+    background-color: var(--roce);
+    box-shadow:
+      0 0 0 3px var(--roce),
+      0 0 0 4.5px var(--trazo);
+  }
+}
+
+.boton:not([aria-disabled='true']):active,
+.tecla:active,
+.casilla:active,
+.enlace:active,
+.tema:active,
+.volver:active,
+.mi-numero:active,
+.interruptor:active,
+.pie-pagina a:active,
+.lista-retos a:active,
+.modos a:active::before,
+.nota summary:active,
+.opciones input:not(:checked):active + span {
+  background-color: var(--marca);
+  box-shadow: inset 0 0 0 1.5px var(--tinta);
+  color: var(--tinta);
+  transition-duration: 0s;
+}
+p a:not(.boton, .enlace):active {
+  background-color: var(--marca);
+  box-shadow:
+    0 0 0 3px var(--marca),
+    0 0 0 4.5px var(--tinta);
+  transition-duration: 0s;
+}

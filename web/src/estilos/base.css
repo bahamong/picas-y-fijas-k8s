@@ -24,6 +24,7 @@
   --margen: #e9a3ae;
   --sobre-tinta: #ffffff;
   --marca: #fff0a3;
+  --roce: #e8effa;
 
   --c: 24px;
   --letra: 'Atkinson', system-ui, sans-serif;
@@ -42,6 +43,7 @@
   --margen: #8a5f58;
   --sobre-tinta: #17362c;
   --marca: #55631f;
+  --roce: #22493b;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema]) {
@@ -57,6 +59,7 @@
     --margen: #8a5f58;
     --sobre-tinta: #17362c;
     --marca: #55631f;
+  --roce: #22493b;
   }
 }
 
@@ -111,10 +114,18 @@ textarea {
   font: inherit;
   color: inherit;
 }
+a,
 button,
 label,
 summary {
   touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+label,
+summary {
+  -webkit-user-select: none;
+  user-select: none;
 }
 button {
   cursor: pointer;

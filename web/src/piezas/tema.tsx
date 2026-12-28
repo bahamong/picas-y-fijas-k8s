@@ -14,7 +14,11 @@ export function BotonTema() {
       class="tema"
       onClick={() => {
         const tema = oscuro ? 'claro' : 'oscuro'
-        document.documentElement.dataset.tema = tema
+        // El tema cambia de una vez, sin que cada botón se vaya tiñendo por su cuenta.
+        const raiz = document.documentElement
+        raiz.dataset.cambiando = ''
+        raiz.dataset.tema = tema
+        requestAnimationFrame(() => requestAnimationFrame(() => delete raiz.dataset.cambiando))
         try {
           localStorage.setItem('pyf2:tema', tema)
         } catch {

@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright'
-import { expect, test } from '@playwright/test'
+import { expect, test, type Locator } from '@playwright/test'
 import { cabe, escribir, renglones } from './apoyo'
 
 const PANTALLAS = ['', 'solo', 'dia', 'maquina', 'pareja', 'enlace', 'vivo', 'marcas', 'como']
@@ -90,4 +90,51 @@ test('el tema se puede cambiar y se recuerda', async ({ page }) => {
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('data-tema', 'oscuro')
   await expect(page.getByRole('button', { name: /Cuaderno/ })).toBeVisible()
+})
+
+test.describe('con cursor', () => {
+  test.use({ viewport: { width: 1280, height: 800 }, isMobile: false, hasTouch: false })
+
+  test('lo que se puede tocar responde al cursor y al clic', async ({ page }) => {
+    const estilo = (l: Locator) =>
+      l.evaluate((e) => {
+        const s = getComputedStyle(e.matches('input') ? e.nextElementSibling! : e, e.closest('.modos') ? '::before' : null)
+        return { fondo: s.backgroundColor, recuadro: s.boxShadow }
+      })
+    const revisar = async (nombre: string, l: Locator) => {
+      await page.mouse.move(0, 0)
+      await page.waitForTimeout(350)
+      const quieto = await estilo(l)
+      await l.hover()
+      await page.waitForTimeout(350)
+      const encima = await estilo(l)
+      expect(encima.recuadro, `${nombre}: recuadro al pasar el cursor`).not.toBe(quieto.recuadro)
+      await page.mouse.down()
+      const oprimido = await estilo(l)
+      expect(oprimido.fondo, `${nombre}: color al hacer clic`).not.toBe(encima.fondo)
+      expect(oprimido.fondo, `${nombre}: color al hacer clic`).not.toBe(quieto.fondo)
+      // Se suelta fuera para no activarlo.
+      await page.mouse.move(0, 0)
+      await page.mouse.up()
+    }
+    await page.goto('')
+    await revisar('principal', page.getByRole('link', { name: 'Jugar', exact: true }))
+    await revisar('enlace', page.getByRole('link', { name: 'Cómo se juega' }))
+    await revisar('tema', page.getByRole('button', { name: /Tablero/ }))
+    await revisar('modo de juego', page.getByRole('link', { name: /Contra la máquina/ }))
+    await page.goto('#/solo')
+    await revisar('tecla', page.getByRole('group', { name: 'Cifras', exact: true }).getByRole('button', { name: /^7/ }))
+    await revisar('botón', page.getByRole('button', { name: 'Borrar' }))
+    await revisar('casilla', page.getByRole('button', { name: /Casilla 2/ }))
+    await revisar('opción', page.getByRole('radio', { name: '5' }))
+    await revisar('volver', page.getByRole('link', { name: 'Volver al inicio' }))
+
+    // «Probar» sin completar el número no debe parecer disponible.
+    const probar = page.getByRole('button', { name: 'Probar' })
+    await page.mouse.move(0, 0)
+    const quieto = await estilo(probar)
+    await probar.hover({ force: true })
+    await page.waitForTimeout(350)
+    expect(await estilo(probar)).toEqual(quieto)
+  })
 })
