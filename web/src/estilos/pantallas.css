@@ -1,0 +1,534 @@
+.encabezado {
+  display: flex;
+  align-items: center;
+  min-height: 72px;
+}
+.encabezado h1 {
+  font-size: 25px;
+  line-height: 36px;
+}
+.volver {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-left: -12px;
+  flex: none;
+}
+.volver path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.subtitulo {
+  margin-top: -24px;
+}
+.ajustes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+}
+
+/* Inicio */
+.portada {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 24px;
+}
+.portada h1 {
+  font-size: clamp(32px, 9.4vw, 60px);
+  line-height: 96px;
+}
+.tema {
+  min-height: 48px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--tinta);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.portada-cuerpo {
+  display: grid;
+  gap: 48px;
+}
+.ejemplo {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+.ejemplo > p {
+  max-width: 34ch;
+  font-size: 19px;
+}
+.ejemplo > .renglon .numero {
+  outline: 1.5px solid var(--trazo);
+  background: var(--fondo);
+}
+.ejemplo .fila {
+  gap: 12px 24px;
+}
+.clave {
+  display: grid;
+  gap: 12px;
+}
+.clave li {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 8px;
+}
+.clave .puntaje {
+  height: 24px;
+}
+.modos li + li a {
+  border-top: 1.5px solid var(--trazo);
+}
+.modos a {
+  display: block;
+  min-height: 96px;
+  padding: 12px 0 12px;
+  text-decoration: none;
+  color: var(--texto);
+}
+.modos strong {
+  display: block;
+  font: 400 21px/42px var(--mano);
+  word-spacing: 0.22em;
+  color: var(--tinta);
+}
+.modos a:hover strong {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 7px;
+}
+mark {
+  padding: 1px 5px;
+  margin-left: -5px;
+  background: var(--marca);
+  color: inherit;
+}
+.pie-pagina {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+.pie-pagina a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+}
+
+/* Mesa de juego */
+.mesa {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.mesa > :first-child {
+  flex: 1;
+}
+.pagina:has(> .mesa .teclado) {
+  padding-bottom: 0;
+}
+.mesa .lateral > .teclado,
+.escoger > .teclado {
+  position: sticky;
+  bottom: 0;
+}
+.lateral {
+  display: contents;
+}
+.mesa .teclado {
+  z-index: 2;
+  padding: 0 0 max(12px, env(safe-area-inset-bottom));
+  box-shadow: 0 0 0 4px var(--fondo);
+}
+.final {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.final .teclado {
+  position: static;
+}
+.final > .escoger,
+.balance {
+  width: 100%;
+}
+.turno {
+  font-size: 19px;
+}
+
+.columnas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 0 12px;
+}
+.columnas > .ajustes {
+  grid-column: 1 / -1;
+}
+.columna {
+  min-width: 0;
+}
+.columna + .columna {
+  border-left: 1.5px solid var(--margen);
+  padding-left: 12px;
+}
+.columna h2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 650 17px/48px var(--letra);
+}
+.duelo .orden {
+  display: none;
+}
+.duelo .hoja .numero b,
+.duelo .hoja .casilla {
+  width: 24px;
+  font-size: 20px;
+}
+.duelo .hoja .casilla {
+  width: 36px;
+}
+.duelo .hoja[data-largo='5'] .casilla {
+  width: 30px;
+}
+.duelo .renglon .puntaje {
+  margin-left: 8px;
+}
+.duelo .puntaje i {
+  width: 12px;
+  height: 12px;
+}
+.duelo .puntaje .nada {
+  height: 0;
+}
+.duelo .quedan {
+  display: none;
+}
+.espera-turno {
+  line-height: 48px;
+  color: var(--suave);
+}
+
+.escoger {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  max-width: 384px;
+}
+.relevo {
+  align-items: flex-start;
+}
+.compartir,
+.balance {
+  display: grid;
+  gap: 12px;
+}
+.balance dl,
+.marcas dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 36px;
+}
+dt {
+  color: var(--suave);
+}
+.balance dd,
+.marcas dd {
+  font-size: 22px;
+  font-weight: 650;
+  line-height: 36px;
+}
+.pasos {
+  list-style: decimal;
+  padding-left: 24px;
+}
+.lista-retos li,
+.abiertas li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 72px;
+  border-top: 1.5px solid var(--trazo);
+}
+.lista-retos a {
+  flex: 1;
+  color: var(--texto);
+  text-decoration: none;
+}
+.lista-retos strong,
+.lista-retos span {
+  display: block;
+}
+.lista-retos strong {
+  color: var(--tinta);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.nota summary {
+  min-height: 48px;
+  line-height: 48px;
+  cursor: pointer;
+  color: var(--tinta);
+}
+.nota,
+.nota-red {
+  max-width: 62ch;
+}
+.nota-red {
+  padding: 12px;
+  border-left: 4px solid var(--rojo);
+  background: var(--fondo);
+}
+.codigo-sala {
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  color: var(--tinta);
+  user-select: all;
+}
+.codigo .fila {
+  flex-wrap: nowrap;
+}
+.codigo input {
+  width: 168px;
+}
+
+/* Marcas */
+.marcas {
+  display: grid;
+  gap: 12px;
+}
+.vacio {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+.reparto {
+  max-width: 456px;
+}
+.reparto li {
+  display: grid;
+  grid-template-columns: 36px 1fr 36px;
+  align-items: center;
+  height: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.reparto i {
+  height: 16px;
+  width: max(4px, calc(var(--p) * 100%));
+  background: var(--tinta);
+  border-radius: 0 2px 2px 0;
+}
+.reparto i[data-cero] {
+  width: 1.5px;
+  background: var(--trazo);
+}
+.reparto span:last-child {
+  padding-left: 8px;
+}
+
+/* Lectura */
+.texto {
+  max-width: 648px;
+  gap: 12px;
+}
+.texto h2 {
+  margin-top: 12px;
+  scroll-margin-top: 12px;
+}
+.texto > ul:not(.clave) {
+  list-style: disc;
+  padding-left: 22px;
+  display: grid;
+  gap: 8px;
+}
+.ejemplos .renglon .numero {
+  background: var(--fondo);
+}
+
+@media (max-width: 819px) {
+  .orden {
+    width: 24px;
+    padding-right: 6px;
+  }
+  .renglon .puntaje {
+    margin-left: 10px;
+  }
+  .pista {
+    padding-left: 24px;
+  }
+  .quedan {
+    position: relative;
+  }
+  .quedan > span {
+    position: absolute;
+    right: 0;
+    width: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .mesa:not(.duelo) [data-largo='5'] .numero b,
+  .mesa:not(.duelo) [data-largo='5'] .casilla {
+    width: 44px;
+  }
+  .hoja[data-largo='5'] .puntaje,
+  .duelo .puntaje {
+    display: grid;
+    grid-template-columns: repeat(3, 12px);
+    gap: 3px;
+  }
+  .hoja[data-largo='5'] .puntaje i {
+    width: 12px;
+    height: 12px;
+  }
+  .hoja[data-largo='5'] .puntaje .nada {
+    height: 0;
+  }
+}
+@media (max-width: 819px) {
+  .duelo .renglon .puntaje {
+    grid-template-columns: repeat(3, 10px);
+  }
+  .duelo .hoja .puntaje i {
+    width: 10px;
+    height: 10px;
+    border-width: 1.5px;
+  }
+  .duelo .hoja .puntaje .nada {
+    height: 0;
+    border-width: 2px 0 0;
+  }
+  .duelo .hoja[data-largo='5'] .numero b {
+    width: 20px;
+    font-size: 18px;
+  }
+  .duelo .hoja[data-largo='5'] .casilla {
+    width: 28px;
+  }
+}
+@media (max-width: 391px) {
+  .pagina {
+    width: calc(100vw - 24px);
+    width: round(down, 100vw - 24px, 24px);
+  }
+  .columnas {
+    column-gap: 8px;
+  }
+  .columna + .columna {
+    padding-left: 8px;
+  }
+}
+@media (max-width: 359px) {
+  .duelo .hoja .numero b {
+    width: 21px;
+    font-size: 18px;
+  }
+  .duelo .hoja[data-largo='5'] .numero b {
+    width: 17px;
+    font-size: 17px;
+  }
+  .duelo .hoja[data-largo='5'] .puntaje {
+    gap: 2px;
+    margin-left: 4px;
+  }
+  .duelo .hoja .casilla {
+    width: 31px;
+  }
+  .duelo .hoja[data-largo='5'] .casilla {
+    width: 25px;
+  }
+  .mesa:not(.duelo) .numero b,
+  .mesa:not(.duelo) .casilla {
+    width: 40px;
+  }
+  .mesa:not(.duelo) .hoja[data-largo='5'] .numero b,
+  .mesa:not(.duelo) .hoja[data-largo='5'] .casilla {
+    width: 36px;
+  }
+}
+@media (min-width: 820px) {
+  .mesa .teclado {
+    background: none;
+    box-shadow: none;
+  }
+  .portada h1 {
+    line-height: 120px;
+  }
+  .portada-cuerpo {
+    grid-template-columns: 408px 1fr;
+    gap: 96px;
+  }
+  .mesa {
+    display: grid;
+    grid-template-columns: 1fr 336px;
+    gap: 72px;
+    align-items: start;
+  }
+  .lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: sticky;
+    top: 24px;
+  }
+  .mesa .lateral > .teclado {
+    position: static;
+  }
+  .mesa {
+    flex: none;
+  }
+  .lateral .pie {
+    order: 1;
+  }
+  .mesa.duelo {
+    column-gap: 48px;
+  }
+  .columnas {
+    column-gap: 16px;
+  }
+  .duelo .hoja .numero b,
+  .duelo .hoja .casilla {
+    width: 28px;
+    font-size: 21px;
+  }
+  .duelo .hoja[data-largo='5'] .numero b,
+  .duelo .hoja[data-largo='5'] .casilla {
+    width: 24px;
+    font-size: 20px;
+  }
+}
+@media (min-width: 820px) and (max-width: 959px) {
+  .duelo .renglon .puntaje {
+    display: grid;
+    grid-template-columns: repeat(3, 12px);
+    gap: 3px;
+  }
+}
+@media (min-width: 960px) {
+  .duelo .hoja .numero b,
+  .duelo .hoja .casilla {
+    width: 36px;
+    font-size: 23px;
+  }
+  .duelo .hoja[data-largo='5'] .numero b,
+  .duelo .hoja[data-largo='5'] .casilla {
+    width: 32px;
+    font-size: 23px;
+  }
+  .duelo .renglon .puntaje {
+    gap: 4px;
+    margin-left: 12px;
+  }
+}

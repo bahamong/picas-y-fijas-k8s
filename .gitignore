@@ -1,4 +1,11 @@
+node_modules/
+web/dist/
+web/test-results/
+web/playwright-report/
+servidor/app/static/
 __pycache__/
 *.pyc
 venv/
 .venv/
+.pytest_cache/
+web/dist-pruebas/

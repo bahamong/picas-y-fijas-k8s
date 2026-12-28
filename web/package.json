@@ -1,0 +1,32 @@
+{
+  "name": "picas-y-fijas",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node herramientas/portada.mjs dist",
+    "build:servidor": "vite build --mode servidor --outDir ../servidor/app/static --emptyOutDir --logLevel warn && node herramientas/portada.mjs ../servidor/app/static",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test": "vitest run",
+    "peso": "node herramientas/peso.mjs",
+    "e2e": "playwright test",
+    "capturas": "node herramientas/capturas.mjs"
+  },
+  "dependencies": {
+    "@trystero-p2p/nostr": "^0.27.0",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.63.0",
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^26.6.12",
+    "@types/ws": "^8.18.2",
+    "preact-render-to-string": "^6.8.4",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "ws": "^8.23.4"
+  }
+}

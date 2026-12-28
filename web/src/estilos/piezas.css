@@ -1,0 +1,410 @@
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1.5px solid var(--tinta);
+  border-radius: 3px;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-weight: 650;
+  text-decoration: none;
+  text-align: center;
+  line-height: 20px;
+}
+.boton.fuerte {
+  background: var(--tinta);
+  color: var(--sobre-tinta);
+}
+.boton.suave {
+  border-color: var(--trazo);
+}
+.boton[aria-pressed='true'] {
+  background: var(--marca);
+  border-color: var(--tinta);
+}
+.boton[aria-disabled='true'] {
+  background: var(--fondo);
+  color: var(--suave);
+  border: 1.5px dashed var(--trazo);
+}
+.boton.grande {
+  min-width: 192px;
+  font-size: 20px;
+}
+.boton:active,
+.tecla:active {
+  transform: translateY(1px);
+}
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tinta);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.enlace.peligro {
+  color: var(--rojo);
+  font-weight: 650;
+}
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Números y puntajes */
+.numero {
+  display: inline-flex;
+}
+.numero b,
+.casilla {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  font: 400 27px/48px var(--mano);
+  color: var(--tinta);
+}
+.puntaje {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+.puntaje i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--tinta);
+  flex: none;
+}
+.puntaje .fija {
+  background: var(--fija);
+}
+.puntaje .pica {
+  background: var(--fondo);
+}
+.puntaje .nada {
+  height: 0;
+  border-radius: 0;
+  border-width: 2px 0 0;
+}
+.puntaje.nuevo i {
+  animation: aparecer 0.22s calc(var(--i) * 0.11s + 0.05s) backwards;
+}
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+/* Hoja */
+.renglon {
+  display: flex;
+  align-items: center;
+  height: 48px;
+}
+.orden {
+  width: 48px;
+  flex: none;
+  padding-right: 12px;
+  text-align: right;
+  color: var(--suave);
+  font-variant-numeric: tabular-nums;
+}
+.renglon .puntaje {
+  margin-left: 18px;
+}
+.quedan {
+  margin-left: auto;
+  padding-left: 8px;
+  color: var(--suave);
+  font-size: 15px;
+  white-space: nowrap;
+}
+.casilla {
+  position: relative;
+  padding: 0;
+  border: 1.5px solid var(--trazo);
+  border-right-width: 0;
+  background: var(--fondo);
+  border-radius: 0;
+}
+.casilla:last-child {
+  border-right-width: 1.5px;
+}
+.casilla[aria-pressed='true'] {
+  box-shadow: inset 0 -5px 0 var(--fija);
+}
+.casilla:focus-visible {
+  z-index: 1;
+}
+.fin-hoja {
+  scroll-margin-bottom: 260px;
+}
+.pista {
+  padding: 12px 0 0 48px;
+  min-height: 60px;
+  color: var(--suave);
+}
+
+/* Teclado */
+.teclado {
+  background: var(--fondo);
+}
+.aviso {
+  min-height: 24px;
+  color: var(--rojo);
+  font-size: 15px;
+}
+.teclas {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border: solid var(--trazo);
+  border-width: 1.5px 0 0 1.5px;
+}
+.tecla {
+  position: relative;
+  height: 48px;
+  padding: 0;
+  border: solid var(--trazo);
+  border-width: 0 1.5px 1.5px 0;
+  border-radius: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font: 400 23px/46px var(--mano);
+}
+.tecla:focus-visible {
+  z-index: 1;
+}
+.tecla[data-puesta] {
+  background: var(--cuadro);
+}
+.tecla[data-nota='x'] span {
+  opacity: 0.55;
+}
+.tecla[data-nota='x']::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34px;
+  border-top: 2.5px solid var(--rojo);
+  transform: translate(-50%, -50%) rotate(-24deg);
+}
+.tecla[data-nota='o']::after {
+  content: '';
+  position: absolute;
+  inset: 5px calc(50% - 21px);
+  border: 2.5px solid var(--rojo);
+  border-radius: 50%;
+}
+.acciones {
+  display: flex;
+  gap: 8px;
+  padding-top: 8px;
+}
+.acciones .boton {
+  flex: 1 1 0;
+  padding: 0 6px;
+}
+.acciones .fuerte {
+  flex-grow: 1.5;
+}
+
+/* Formularios */
+.opciones {
+  display: flex;
+  align-items: center;
+}
+.opciones legend {
+  float: left;
+  padding: 0 12px 0 0;
+  color: var(--suave);
+}
+.opciones label {
+  position: relative;
+  margin-left: -1.5px;
+}
+.opciones input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.opciones span {
+  display: grid;
+  place-items: center;
+  min-width: 48px;
+  height: 48px;
+  padding: 0 11px;
+  border: 1.5px solid var(--trazo);
+  background: var(--fondo);
+  color: var(--tinta);
+  white-space: nowrap;
+}
+.opciones.larga {
+  flex-wrap: wrap;
+}
+.opciones.larga legend {
+  width: 100%;
+}
+.opciones.larga label {
+  margin-left: 0;
+  margin-right: -1.5px;
+}
+.opciones.larga span {
+  padding: 0 9px;
+}
+.opciones input:checked + span {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--sobre-tinta);
+  font-weight: 650;
+}
+.opciones input:focus-visible + span {
+  outline: 3px solid var(--rojo);
+  outline-offset: 2px;
+}
+.interruptor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  cursor: pointer;
+}
+.interruptor input {
+  appearance: none;
+  width: 46px;
+  height: 26px;
+  margin: 0;
+  border: 1.5px solid var(--suave);
+  border-radius: 13px;
+  background: radial-gradient(circle at 12px 50%, var(--suave) 8px, transparent 8.5px) var(--fondo);
+  cursor: pointer;
+}
+.interruptor input:checked {
+  border-color: var(--tinta);
+  background: radial-gradient(circle at calc(100% - 12px) 50%, var(--tinta) 8px, transparent 8.5px) var(--fija);
+}
+:root[data-tema='oscuro'] .interruptor input:checked {
+  background: radial-gradient(circle at calc(100% - 12px) 50%, var(--fondo) 8px, transparent 8.5px) var(--fija);
+}
+.campo {
+  display: block;
+}
+.campo label {
+  display: block;
+  color: var(--suave);
+}
+.campo input,
+.campo textarea {
+  width: 100%;
+  max-width: 336px;
+  height: 48px;
+  padding: 0 12px;
+  border: 1.5px solid var(--trazo);
+  border-radius: 3px;
+  background: var(--fondo);
+  font-size: 18px;
+}
+.campo textarea {
+  height: auto;
+  padding: 8px 12px;
+}
+.campo [aria-invalid='true'] {
+  border-color: var(--rojo);
+}
+.error {
+  color: var(--rojo);
+}
+.ayuda {
+  color: var(--suave);
+}
+.mi-numero {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.mi-numero .numero b {
+  width: 24px;
+  height: 36px;
+  font-size: 21px;
+  line-height: 36px;
+}
+.mi-numero .tapado {
+  color: var(--tinta);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* El círculo rojo del profesor */
+.encerrado {
+  position: relative;
+  width: fit-content;
+  padding: 12px 20px;
+  margin-left: -8px;
+}
+.encerrado .numero b {
+  font-size: 36px;
+}
+.encerrado svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.encerrado path {
+  fill: none;
+  stroke: var(--rojo);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.encerrado.logrado path {
+  stroke-dasharray: 1;
+  animation: trazar 0.7s 0.35s ease-out backwards;
+}
+@keyframes trazar {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (hover: hover) {
+  .boton.suave:hover,
+  .tecla:hover,
+  .casilla:hover {
+    border-color: var(--tinta);
+  }
+  .tecla:hover {
+    background: var(--cuadro);
+    border-color: var(--trazo);
+  }
+}

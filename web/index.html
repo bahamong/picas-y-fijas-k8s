@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Picas y fijas</title>
+    <meta name="description" content="El juego de sacar el número secreto. Solo, contra la máquina, con alguien al lado o a distancia. Gratis y sin cuentas." />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfcfe" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17362c" />
+    <meta property="og:title" content="Picas y fijas" />
+    <meta property="og:description" content="Saca el número secreto en los menos intentos posibles." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <!--imagen-->
+    <link rel="icon" href="./icono.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icono-180.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script>
+      try {
+        var t = localStorage.getItem('pyf2:tema')
+        if (t) document.documentElement.dataset.tema = t
+      } catch (e) {}
+      if (location.hash.length > 2) document.documentElement.dataset.ruta = ''
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>Este juego necesita JavaScript. Actívalo en los ajustes del navegador y recarga la página.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

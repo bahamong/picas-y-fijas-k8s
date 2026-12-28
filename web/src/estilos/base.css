@@ -1,0 +1,164 @@
+@font-face {
+  font-family: 'Playwrite CO';
+  src: url('../letras/playwrite-co.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Atkinson';
+  src: url('../letras/atkinson.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* El tema claro es la hoja del cuaderno; el oscuro, el tablero del salón. */
+:root {
+  color-scheme: light;
+  --fondo: #fbfcfe;
+  --cuadro: #dde6f4;
+  --tinta: #1d2f75;
+  --texto: #232a40;
+  --suave: #535d78;
+  --trazo: #8fa1c9;
+  --fija: #ffdf4a;
+  --rojo: #b91f37;
+  --margen: #e9a3ae;
+  --sobre-tinta: #ffffff;
+  --marca: #fff0a3;
+
+  --c: 24px;
+  --letra: 'Atkinson', system-ui, sans-serif;
+  --mano: 'Playwrite CO', 'Segoe Script', cursive;
+}
+:root[data-tema='oscuro'] {
+  color-scheme: dark;
+  --fondo: #17362c;
+  --cuadro: #1f4236;
+  --tinta: #f5f3e7;
+  --texto: #eceade;
+  --suave: #b3cabe;
+  --trazo: #6f9583;
+  --fija: #ffd95a;
+  --rojo: #ffaaa5;
+  --margen: #8a5f58;
+  --sobre-tinta: #17362c;
+  --marca: #55631f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema]) {
+    color-scheme: dark;
+    --fondo: #17362c;
+    --cuadro: #1f4236;
+    --tinta: #f5f3e7;
+    --texto: #eceade;
+    --suave: #b3cabe;
+    --trazo: #6f9583;
+    --fija: #ffd95a;
+    --rojo: #ffaaa5;
+    --margen: #8a5f58;
+    --sobre-tinta: #17362c;
+    --marca: #55631f;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+/* Portada ya dibujada en el HTML: se esconde si la dirección lleva a otra pantalla. */
+[data-ruta] #app > .inicio,
+[data-dibujada] .tema {
+  visibility: hidden;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--fondo);
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--texto);
+  font: 17px/24px var(--letra);
+  /* La cuadrícula se centra: los bordes de .pagina caen siempre sobre una línea. */
+  background:
+    linear-gradient(var(--cuadro) 1px, transparent 1px) 50% 0 / var(--c) var(--c),
+    linear-gradient(90deg, var(--cuadro) 1px, transparent 1px) 50% 0 / var(--c) var(--c),
+    var(--fondo);
+}
+h1,
+h2,
+p,
+ul,
+ol,
+dl,
+dd,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+label,
+summary {
+  touch-action: manipulation;
+}
+button {
+  cursor: pointer;
+}
+a {
+  color: var(--tinta);
+  text-underline-offset: 3px;
+}
+:focus-visible {
+  outline: 3px solid var(--rojo);
+  outline-offset: 2px;
+}
+h1,
+h2 {
+  font-family: var(--mano);
+  font-weight: 400;
+  color: var(--tinta);
+  word-spacing: 0.22em;
+  text-wrap: balance;
+}
+h2 {
+  font-size: 22px;
+  line-height: 48px;
+}
+
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Un número impar de cuadros, para que los bordes coincidan con la cuadrícula. */
+.pagina {
+  width: calc(100vw - 32px);
+  width: calc(round(down, 100vw - 40px, 48px) + 24px);
+  max-width: 936px;
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}

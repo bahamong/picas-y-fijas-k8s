@@ -1,0 +1,9 @@
+**/node_modules
+**/dist
+**/dist-pruebas
+**/test-results
+**/playwright-report
+**/__pycache__
+**/static
+.git
+docs
