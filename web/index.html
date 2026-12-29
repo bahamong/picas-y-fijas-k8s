@@ -1,31 +1,46 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Picas y fijas</title>
-    <meta name="description" content="El juego de sacar el número secreto. Solo, contra la máquina, con alguien al lado o a distancia. Gratis y sin cuentas." />
+    <title>Bulls and Cows</title>
+    <meta name="description" content="Picas y fijas (Bulls and Cows): guess the secret number. Alone, against the machine or with friends. Free, no accounts. Saca el número secreto. Gratis y sin cuentas." />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfcfe" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17362c" />
-    <meta property="og:title" content="Picas y fijas" />
-    <meta property="og:description" content="Saca el número secreto en los menos intentos posibles." />
+    <meta property="og:title" content="Picas y fijas (Bulls and Cows)" />
+    <meta property="og:description" content="Guess the secret number. / Saca el número secreto." />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="es_CO" />
-    <!--imagen-->
-    <link rel="icon" href="./icono.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="./icono-180.png" />
-    <link rel="manifest" href="./manifest.webmanifest" />
+    <!--image-->
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+    <link rel="manifest" href="./manifest.en.webmanifest" />
     <script>
-      try {
-        var t = localStorage.getItem('pyf2:tema')
-        if (t) document.documentElement.dataset.tema = t
-      } catch (e) {}
-      if (location.hash.length > 2) document.documentElement.dataset.ruta = ''
+      // Runs before anything is drawn, so the page never flashes in the wrong language or theme.
+      ;(function () {
+        var root = document.documentElement
+        var theme, language
+        try {
+          // The first version saved the theme in Spanish.
+          theme = localStorage.getItem('pyf3:theme') || { claro: 'light', oscuro: 'dark' }[localStorage.getItem('pyf2:tema')]
+          language = localStorage.getItem('pyf3:language')
+        } catch (e) {}
+        if (theme) root.dataset.theme = theme
+        if (language !== 'en' && language !== 'es') language = /^es\b/i.test(navigator.language) ? 'es' : 'en'
+        if (language === 'es') {
+          root.lang = 'es'
+          document.title = 'Picas y fijas'
+          document.querySelector('link[rel=manifest]').href = './manifest.es.webmanifest'
+        }
+        if (location.hash.length > 2) root.dataset.route = ''
+      })()
     </script>
   </head>
   <body>
     <div id="app"></div>
-    <noscript>Este juego necesita JavaScript. Actívalo en los ajustes del navegador y recarga la página.</noscript>
+    <noscript>
+      <p lang="en">This game needs JavaScript. Turn it on in your browser settings and reload the page.</p>
+      <p lang="es">Este juego necesita JavaScript. Actívalo en los ajustes del navegador y recarga la página.</p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

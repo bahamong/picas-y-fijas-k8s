@@ -1,0 +1,182 @@
+@font-face {
+  font-family: 'Playwrite CO';
+  src: url('../fonts/playwrite-co.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Atkinson';
+  src: url('../fonts/atkinson.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* The light theme is a squared notebook page; the dark one, the classroom chalkboard. */
+:root {
+  color-scheme: light;
+  --paper: #fbfcfe;
+  --grid: #dde6f4;
+  --ink: #1d2f75;
+  --text: #232a40;
+  --muted: #535d78;
+  --line: #8fa1c9;
+  --bull: #ffdf4a;
+  --red: #b91f37;
+  --margin-line: #e9a3ae;
+  --on-ink: #ffffff;
+  --marker: #fff0a3;
+  --hover: #e8effa;
+
+  --unit: 24px;
+  --font: 'Atkinson', system-ui, sans-serif;
+  --hand: 'Playwrite CO', 'Segoe Script', cursive;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #17362c;
+  --grid: #1f4236;
+  --ink: #f5f3e7;
+  --text: #eceade;
+  --muted: #b3cabe;
+  --line: #6f9583;
+  --bull: #ffd95a;
+  --red: #ffaaa5;
+  --margin-line: #8a5f58;
+  --on-ink: #17362c;
+  --marker: #55631f;
+  --hover: #22493b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --paper: #17362c;
+    --grid: #1f4236;
+    --ink: #f5f3e7;
+    --text: #eceade;
+    --muted: #b3cabe;
+    --line: #6f9583;
+    --bull: #ffd95a;
+    --red: #ffaaa5;
+    --margin-line: #8a5f58;
+    --on-ink: #17362c;
+    --marker: #55631f;
+  --hover: #22493b;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+/*
+ * Home page already drawn into the HTML, once per language: only the chosen one is shown,
+ * and neither when the address points to another screen.
+ */
+:root:not([lang='es']) [data-prerendered] > [lang='es'],
+:root[lang='es'] [data-prerendered] > [lang='en'] {
+  display: none;
+}
+[data-route] [data-prerendered],
+[data-prerendered] .theme {
+  visibility: hidden;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--paper);
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--text);
+  font: 17px/24px var(--font);
+  /* The grid is centred, so the edges of .page always land on a line. */
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 50% 0 / var(--unit) var(--unit),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 50% 0 / var(--unit) var(--unit),
+    var(--paper);
+}
+h1,
+h2,
+p,
+ul,
+ol,
+dl,
+dd,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+a,
+button,
+label,
+summary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+label,
+summary {
+  -webkit-user-select: none;
+  user-select: none;
+}
+button {
+  cursor: pointer;
+}
+a {
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
+:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}
+h1,
+h2 {
+  font-family: var(--hand);
+  font-weight: 400;
+  color: var(--ink);
+  word-spacing: 0.22em;
+  text-wrap: balance;
+}
+h2 {
+  font-size: 22px;
+  line-height: 48px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* An odd number of squares, so the edges line up with the grid. */
+.page {
+  width: calc(100vw - 32px);
+  width: calc(round(down, 100vw - 40px, 48px) + 24px);
+  max-width: 936px;
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}

@@ -1,0 +1,89 @@
+name: Test and publish
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  logic:
+    name: Logic, types and size
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults: { run: { working-directory: web } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json }
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npm run size
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with: { path: web/dist }
+
+  browser:
+    name: Real use in the browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12', cache: pip, cache-dependency-path: server/requirements*.txt }
+      - run: pip install -r server/requirements-dev.txt
+      - name: API tests
+        working-directory: server
+        run: python -m pytest -q
+      - run: npm ci
+        working-directory: web
+      - run: npx playwright install --with-deps chromium
+        working-directory: web
+      - run: npm run e2e
+        working-directory: web
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: report, path: web/playwright-report, retention-days: 7 }
+
+  kubernetes:
+    name: Image and Kubernetes
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f server/Dockerfile -t bahamong/picas-fijas:2.0 .
+      - name: Deploy to a test cluster
+        run: |
+          kind create cluster --wait 90s
+          kind load docker-image bahamong/picas-fijas:2.0
+          kubectl apply -f server/k8s/namespace.yml
+          kubectl apply -f server/k8s/
+          kubectl rollout status deployment/picas-fijas -n unillanos --timeout 120s
+      - name: Play a game against the cluster
+        run: |
+          kubectl port-forward -n unillanos service/picas-fijas-service 8080:80 > /dev/null 2>&1 &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -sf http://localhost:8080/salud
+          curl -sf http://localhost:8080/ | grep -q 'Picas y fijas'
+          bash server/tests/smoke.sh http://localhost:8080 | tee output.txt
+          grep -q '"estado":"terminado"' output.txt
+
+  publish:
+    name: Publish to GitHub Pages
+    if: github.ref == 'refs/heads/main'
+    needs: [logic, browser, kubernetes]
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: '${{ steps.site.outputs.page_url }}' }
+    steps:
+      - id: site
+        uses: actions/deploy-pages@v4

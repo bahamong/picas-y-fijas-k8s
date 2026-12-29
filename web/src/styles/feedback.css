@@ -1,0 +1,128 @@
+/*
+ * How anything clickable responds.
+ * On hover: a light box. On click: highlighter colour, which fades on release.
+ */
+.button,
+.key,
+.cell,
+.link,
+.theme,
+.back,
+.my-number,
+.switch,
+.footer a,
+.challenge-list a,
+.modes a::before,
+.choices span,
+.note summary,
+p a {
+  transition:
+    background-color 0.3s ease-out,
+    border-color 0.3s ease-out,
+    box-shadow 0.3s ease-out,
+    color 0.3s ease-out;
+}
+[data-switching] *,
+[data-switching] *::before {
+  transition: none !important;
+}
+
+/* Text-only controls need some air inside the box. The negative margin keeps everything in place. */
+.link,
+.theme,
+.my-number,
+.switch,
+.footer a,
+.challenge-list a,
+.note summary {
+  padding-inline: 8px;
+  margin-inline: -8px;
+  border-radius: 3px;
+}
+.challenge-list a {
+  padding-block: 6px;
+}
+.back,
+p a {
+  border-radius: 3px;
+}
+.modes a {
+  position: relative;
+  isolation: isolate;
+}
+.modes a::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 5px -8px;
+  border-radius: 3px;
+}
+.button[aria-disabled='true'],
+.choices input:checked {
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .button:not(.primary, [aria-disabled='true'], [aria-pressed='true']):hover,
+  .key:hover,
+  .cell:hover,
+  .link:hover,
+  .theme:hover,
+  .back:hover,
+  .my-number:hover,
+  .switch:hover,
+  .footer a:hover,
+  .challenge-list a:hover,
+  .modes a:hover::before,
+  .note summary:hover,
+  .choices input:not(:checked):hover + span {
+    background-color: var(--hover);
+    box-shadow: inset 0 0 0 1.5px var(--line);
+  }
+  .button:not(.primary, [aria-disabled='true']):hover {
+    border-color: var(--ink);
+  }
+  .cell[aria-pressed='true']:hover {
+    box-shadow:
+      inset 0 -5px 0 var(--bull),
+      inset 0 0 0 1.5px var(--line);
+  }
+  /* The primary button is already dark, so its box goes outside. */
+  .button.primary:not([aria-disabled='true']):hover {
+    box-shadow:
+      0 0 0 3px var(--paper),
+      0 0 0 4.5px var(--ink);
+  }
+  p a:not(.button, .link):hover {
+    background-color: var(--hover);
+    box-shadow:
+      0 0 0 3px var(--hover),
+      0 0 0 4.5px var(--line);
+  }
+}
+
+.button:not([aria-disabled='true']):active,
+.key:active,
+.cell:active,
+.link:active,
+.theme:active,
+.back:active,
+.my-number:active,
+.switch:active,
+.footer a:active,
+.challenge-list a:active,
+.modes a:active::before,
+.note summary:active,
+.choices input:not(:checked):active + span {
+  background-color: var(--marker);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+  color: var(--ink);
+  transition-duration: 0s;
+}
+p a:not(.button, .link):active {
+  background-color: var(--marker);
+  box-shadow:
+    0 0 0 3px var(--marker),
+    0 0 0 4.5px var(--ink);
+  transition-duration: 0s;
+}

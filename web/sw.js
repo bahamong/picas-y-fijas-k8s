@@ -1,32 +1,32 @@
-// Service worker: permite jugar sin conexión. La compilación completa la versión y la lista de archivos.
-const CAJA = 'pyf-__VERSION__'
-const ARCHIVOS = ['__ARCHIVOS__']
+// Service worker: lets the game work offline. The build fills in the version and the list of files.
+const CACHE = 'pyf-__VERSION__'
+const FILES = ['__FILES__']
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CAJA).then((c) => c.addAll(ARCHIVOS.map((u) => new Request(u, { cache: 'reload' })))))
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((u) => new Request(u, { cache: 'reload' })))))
 })
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches
       .keys()
-      .then((ks) => Promise.all(ks.filter((k) => k.startsWith('pyf-') && k !== CAJA).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('pyf-') && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   )
 })
 
-// La página se pide a la red para recibir versiones nuevas; si no responde pronto, se usa la guardada.
-async function pagina(pedido) {
-  const guardada = await caches.match('./')
-  if (!guardada) return fetch(pedido)
-  const red = fetch(pedido).then((r) => (r.ok ? r : guardada))
-  const espera = new Promise((listo) => setTimeout(() => listo(guardada), 2500))
-  return Promise.race([red, espera]).catch(() => guardada)
+// The page is requested from the network to get new versions; if it does not answer soon, the saved one is used.
+async function page(request) {
+  const saved = await caches.match('./')
+  if (!saved) return fetch(request)
+  const network = fetch(request).then((r) => (r.ok ? r : saved))
+  const wait = new Promise((done) => setTimeout(() => done(saved), 2500))
+  return Promise.race([network, wait]).catch(() => saved)
 }
 
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url)
   if (e.request.method !== 'GET' || url.origin !== location.origin) return
-  if (e.request.mode === 'navigate') return e.respondWith(pagina(e.request))
+  if (e.request.mode === 'navigate') return e.respondWith(page(e.request))
   e.respondWith(caches.match(e.request, { ignoreSearch: true, ignoreVary: true }).then((r) => r ?? fetch(e.request)))
 })

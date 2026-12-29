@@ -1,0 +1,560 @@
+.heading {
+  display: flex;
+  align-items: center;
+  min-height: 72px;
+}
+.heading h1 {
+  font-size: 25px;
+  line-height: 36px;
+}
+.back {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-left: -12px;
+  flex: none;
+}
+.back path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.subtitle {
+  margin-top: -24px;
+}
+.settings-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+}
+
+/* Settings */
+.settings {
+  display: grid;
+  gap: 24px;
+}
+.settings .choices {
+  flex-wrap: wrap;
+}
+.settings .choices legend {
+  width: 100%;
+  padding-bottom: 6px;
+}
+.settings .choices label {
+  margin: 0 -1.5px 0 0;
+}
+
+/* Home */
+.cover {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 24px;
+}
+.cover h1 {
+  font-size: clamp(32px, 9.4vw, 60px);
+  line-height: 48px;
+}
+.cover-links {
+  display: grid;
+  justify-items: end;
+}
+.theme {
+  min-height: 48px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cover-body {
+  display: grid;
+  gap: 48px;
+}
+.example {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+.example > p {
+  max-width: 34ch;
+  font-size: 19px;
+}
+.example > .line .digits {
+  outline: 1.5px solid var(--line);
+  background: var(--paper);
+}
+.example .row {
+  gap: 12px 24px;
+}
+.legend {
+  display: grid;
+  gap: 12px;
+}
+.legend li {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 8px;
+}
+.legend .score {
+  height: 24px;
+}
+.modes li + li a {
+  border-top: 1.5px solid var(--line);
+}
+.modes a {
+  display: block;
+  min-height: 96px;
+  padding: 12px 0 12px;
+  text-decoration: none;
+  color: var(--text);
+}
+.modes strong {
+  display: block;
+  font: 400 21px/42px var(--hand);
+  word-spacing: 0.22em;
+  color: var(--ink);
+}
+mark {
+  padding: 1px 5px;
+  margin-left: -5px;
+  background: var(--marker);
+  color: inherit;
+}
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+.footer a,
+.footer .link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+}
+
+/* Playing table */
+.table {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.table > :first-child {
+  flex: 1;
+}
+.page:has(> .table .keypad) {
+  padding-bottom: 0;
+}
+.table .side > .keypad,
+.pick > .keypad {
+  position: sticky;
+  bottom: 0;
+}
+.side {
+  display: contents;
+}
+.table .keypad {
+  z-index: 2;
+  padding: 0 0 max(12px, env(safe-area-inset-bottom));
+  box-shadow: 0 0 0 4px var(--paper);
+}
+.final {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.final .keypad {
+  position: static;
+}
+.final > .pick,
+.balance {
+  width: 100%;
+}
+.turn {
+  font-size: 19px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 0 12px;
+}
+.columns > .settings-row {
+  grid-column: 1 / -1;
+}
+.column {
+  min-width: 0;
+}
+.column + .column {
+  border-left: 1.5px solid var(--margin-line);
+  padding-left: 12px;
+}
+.column h2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 650 17px/48px var(--font);
+}
+.duel .order {
+  display: none;
+}
+.duel .sheet .digits b,
+.duel .sheet .cell {
+  width: 24px;
+  font-size: 20px;
+}
+.duel .sheet .cell {
+  width: 36px;
+}
+.duel .sheet[data-size='5'] .cell {
+  width: 30px;
+}
+.duel .line .score {
+  margin-left: 8px;
+}
+.duel .score i {
+  width: 12px;
+  height: 12px;
+}
+.duel .score .none {
+  height: 0;
+}
+.duel .left {
+  display: none;
+}
+.turn-wait {
+  line-height: 48px;
+  color: var(--muted);
+}
+
+.pick {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  max-width: 384px;
+}
+.handover {
+  align-items: flex-start;
+}
+.share,
+.balance {
+  display: grid;
+  gap: 12px;
+}
+.balance dl,
+.stats dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 36px;
+}
+dt {
+  color: var(--muted);
+}
+.balance dd,
+.stats dd {
+  font-size: 22px;
+  font-weight: 650;
+  line-height: 36px;
+}
+.steps {
+  list-style: decimal;
+  padding-left: 24px;
+}
+.challenge-list li,
+.open-games li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 72px;
+  border-top: 1.5px solid var(--line);
+}
+.challenge-list a {
+  flex: 1;
+  color: var(--text);
+  text-decoration: none;
+}
+.challenge-list strong,
+.challenge-list span {
+  display: block;
+}
+.challenge-list strong {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.note summary {
+  min-height: 48px;
+  line-height: 48px;
+  cursor: pointer;
+  color: var(--ink);
+}
+.note,
+.network-note {
+  max-width: 62ch;
+}
+.network-note {
+  padding: 12px;
+  border-left: 4px solid var(--red);
+  background: var(--paper);
+}
+.room-code {
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  user-select: all;
+}
+.code-form .row {
+  flex-wrap: nowrap;
+}
+.code-form input {
+  width: 168px;
+}
+
+/* Stats */
+.stats {
+  display: grid;
+  gap: 12px;
+}
+.empty {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+.spread {
+  max-width: 456px;
+}
+.spread li {
+  display: grid;
+  grid-template-columns: 36px 1fr 36px;
+  align-items: center;
+  height: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.spread i {
+  height: 16px;
+  width: max(4px, calc(var(--p) * 100%));
+  background: var(--ink);
+  border-radius: 0 2px 2px 0;
+}
+.spread i[data-zero] {
+  width: 1.5px;
+  background: var(--line);
+}
+.spread span:last-child {
+  padding-left: 8px;
+}
+
+/* Reading pages */
+.reading {
+  max-width: 648px;
+  gap: 12px;
+}
+.reading h2 {
+  margin-top: 12px;
+  scroll-margin-top: 12px;
+}
+.reading > ul:not(.legend) {
+  list-style: disc;
+  padding-left: 22px;
+  display: grid;
+  gap: 8px;
+}
+.examples .line .digits {
+  background: var(--paper);
+}
+
+@media (max-width: 819px) {
+  .order {
+    width: 24px;
+    padding-right: 6px;
+  }
+  .line .score {
+    margin-left: 10px;
+  }
+  .hint {
+    padding-left: 24px;
+  }
+  .left {
+    position: relative;
+  }
+  .left > span {
+    position: absolute;
+    right: 0;
+    width: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .table:not(.duel) [data-size='5'] .digits b,
+  .table:not(.duel) [data-size='5'] .cell {
+    width: 44px;
+  }
+  .sheet[data-size='5'] .score,
+  .duel .score {
+    display: grid;
+    grid-template-columns: repeat(3, 12px);
+    gap: 3px;
+  }
+  .sheet[data-size='5'] .score i {
+    width: 12px;
+    height: 12px;
+  }
+  .sheet[data-size='5'] .score .none {
+    height: 0;
+  }
+}
+@media (max-width: 819px) {
+  .duel .line .score {
+    grid-template-columns: repeat(3, 10px);
+  }
+  .duel .sheet .score i {
+    width: 10px;
+    height: 10px;
+    border-width: 1.5px;
+  }
+  .duel .sheet .score .none {
+    height: 0;
+    border-width: 2px 0 0;
+  }
+  .duel .sheet[data-size='5'] .digits b {
+    width: 20px;
+    font-size: 18px;
+  }
+  .duel .sheet[data-size='5'] .cell {
+    width: 28px;
+  }
+}
+@media (max-width: 391px) {
+  .page {
+    width: calc(100vw - 24px);
+    width: round(down, 100vw - 24px, 24px);
+  }
+  .columns {
+    column-gap: 8px;
+  }
+  .column + .column {
+    padding-left: 8px;
+  }
+}
+@media (max-width: 359px) {
+  .heading h1 {
+    font-size: 22px;
+  }
+  .settings .choices span {
+    padding: 0 7px;
+  }
+  .duel .sheet .digits b {
+    width: 21px;
+    font-size: 18px;
+  }
+  .duel .sheet[data-size='5'] .digits b {
+    width: 17px;
+    font-size: 17px;
+  }
+  .duel .sheet[data-size='5'] .score {
+    gap: 2px;
+    margin-left: 4px;
+  }
+  .duel .sheet .cell {
+    width: 31px;
+  }
+  .duel .sheet[data-size='5'] .cell {
+    width: 25px;
+  }
+  .table:not(.duel) .digits b,
+  .table:not(.duel) .cell {
+    width: 40px;
+  }
+  .table:not(.duel) .sheet[data-size='5'] .digits b,
+  .table:not(.duel) .sheet[data-size='5'] .cell {
+    width: 36px;
+  }
+}
+@media (min-width: 820px) {
+  .table .keypad {
+    background: none;
+    box-shadow: none;
+  }
+  .cover h1 {
+    line-height: 120px;
+  }
+  .cover-links {
+    display: flex;
+    gap: 24px;
+  }
+  .cover-body {
+    grid-template-columns: 408px 1fr;
+    gap: 96px;
+  }
+  .table {
+    display: grid;
+    grid-template-columns: 1fr 336px;
+    gap: 72px;
+    align-items: start;
+  }
+  .side {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: sticky;
+    top: 24px;
+  }
+  .table .side > .keypad {
+    position: static;
+  }
+  .table {
+    flex: none;
+  }
+  .side .foot {
+    order: 1;
+  }
+  .table.duel {
+    column-gap: 48px;
+  }
+  .columns {
+    column-gap: 16px;
+  }
+  .duel .sheet .digits b,
+  .duel .sheet .cell {
+    width: 28px;
+    font-size: 21px;
+  }
+  .duel .sheet[data-size='5'] .digits b,
+  .duel .sheet[data-size='5'] .cell {
+    width: 24px;
+    font-size: 20px;
+  }
+}
+@media (min-width: 820px) and (max-width: 959px) {
+  .duel .line .score {
+    display: grid;
+    grid-template-columns: repeat(3, 12px);
+    gap: 3px;
+  }
+}
+@media (min-width: 960px) {
+  .duel .sheet .digits b,
+  .duel .sheet .cell {
+    width: 36px;
+    font-size: 23px;
+  }
+  .duel .sheet[data-size='5'] .digits b,
+  .duel .sheet[data-size='5'] .cell {
+    width: 32px;
+    font-size: 23px;
+  }
+  .duel .line .score {
+    gap: 4px;
+    margin-left: 12px;
+  }
+}

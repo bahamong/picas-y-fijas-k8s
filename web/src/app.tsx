@@ -1,103 +1,109 @@
 import { Component, type ComponentChildren, type FunctionComponent } from 'preact'
 import { useEffect, useState } from 'preact/hooks'
-import { Como } from './pantallas/como'
-import { Dia } from './pantallas/dia'
-import { AbrirEnlace, Enlace, VerReto } from './pantallas/enlace'
-import { Inicio } from './pantallas/inicio'
-import { Maquina } from './pantallas/maquina'
-import { Marcas } from './pantallas/marcas'
-import { EnPareja } from './pantallas/pareja'
-import { Solo } from './pantallas/solo'
-import { ConAyudas } from './pantallas/tablero'
-import { Anuncios } from './piezas/anuncio'
-import { Encabezado } from './piezas/comunes'
-import { useRuta } from './rutas'
+import { Announcer } from './components/announcer'
+import { Heading } from './components/common'
+import { t, useLanguage } from './i18n'
+import { useRoute } from './routes'
+import { HintsProvider } from './screens/board'
+import { Daily } from './screens/daily'
+import { Home } from './screens/home'
+import { HowToPlay } from './screens/how'
+import { LinkScreen, OpenLink, ViewChallenge } from './screens/link'
+import { MachineScreen } from './screens/machine'
+import { PairScreen } from './screens/pair'
+import { Settings } from './screens/settings'
+import { Solo } from './screens/solo'
+import { StatsScreen } from './screens/stats'
 
-const SERVIDOR = !!import.meta.env.VITE_SERVIDOR
+const SERVER = !!import.meta.env.VITE_SERVER
 
-/** El modo en vivo se descarga solo cuando alguien entra a él. */
-const cargarVivo: () => Promise<FunctionComponent<{ codigo?: string | undefined }>> = SERVIDOR
+type LiveScreen = FunctionComponent<{ code?: string | undefined }>
+
+/** Live mode is only downloaded when somebody opens it. */
+const loadLive: () => Promise<LiveScreen> = SERVER
   ? () =>
-      import('./pantallas/vivo-servidor').then(
+      import('./screens/live-server').then(
         (m) =>
-          ({ codigo }) =>
-            codigo ? <m.SalaServidor key={codigo} id={Number(codigo)} /> : <m.VivoServidor />,
+          ({ code }) =>
+            code ? <m.ServerRoom key={code} id={Number(code)} /> : <m.ServerLobby />,
       )
   : () =>
-      import('./pantallas/vivo').then(
+      import('./screens/live').then(
         (m) =>
-          ({ codigo }) =>
-            codigo ? <m.Sala key={codigo} codigo={codigo} /> : <m.Vivo />,
+          ({ code }) =>
+            code ? <m.RoomScreen key={code} code={code} /> : <m.Lobby />,
       )
 
-function Vivo({ codigo }: { codigo?: string | undefined }) {
-  const [P, setP] = useState<FunctionComponent<{ codigo?: string | undefined }> | 'fallo' | null>(null)
+function Live({ code }: { code?: string | undefined }) {
+  const [Screen, setScreen] = useState<LiveScreen | 'failed' | null>(null)
   useEffect(() => {
-    cargarVivo().then(
-      (x) => setP(() => x),
-      () => setP('fallo'),
+    loadLive().then(
+      (x) => setScreen(() => x),
+      () => setScreen('failed'),
     )
   }, [])
-  if (P && P !== 'fallo') return <P codigo={codigo} />
+  if (Screen && Screen !== 'failed') return <Screen code={code} />
   return (
-    <main class="pagina">
-      <Encabezado titulo="En vivo" />
-      {P === 'fallo' ? (
+    <main class="page">
+      <Heading title={t.live.title} />
+      {Screen === 'failed' ? (
         <>
-          <p role="alert">No se pudo cargar este modo. Revisa tu conexión a internet y recarga la página.</p>
-          <button type="button" class="boton fuerte" onClick={() => location.reload()}>
-            Recargar
+          <p role="alert">{t.live.failed}</p>
+          <button type="button" class="button primary" onClick={() => location.reload()}>
+            {t.common.reload}
           </button>
         </>
       ) : (
-        <p role="status">Cargando…</p>
+        <p role="status">{t.common.loading}</p>
       )}
     </main>
   )
 }
 
-function Pantalla() {
-  const [a, b] = useRuta()
+function Screen() {
+  const [a, b] = useRoute()
   switch (a) {
     case 'solo':
       return <Solo />
-    case 'dia':
-      return <Dia />
-    case 'maquina':
-      return <Maquina />
-    case 'pareja':
-      return <EnPareja />
-    case 'enlace':
-      return <Enlace />
+    case 'daily':
+      return <Daily />
+    case 'machine':
+      return <MachineScreen />
+    case 'pair':
+      return <PairScreen />
+    case 'link':
+      return <LinkScreen />
     case 'r':
-      return <AbrirEnlace key={b} codigo={b ?? ''} />
-    case 'reto':
-      return <VerReto key={b} id={b ?? ''} />
-    case 'vivo':
-      return <Vivo codigo={b} />
-    case 'marcas':
-      return <Marcas />
-    case 'como':
-      return <Como parte={b} />
+      return <OpenLink key={b} code={b ?? ''} />
+    case 'challenge':
+      return <ViewChallenge key={b} id={b ?? ''} />
+    case 'live':
+      return <Live code={b} />
+    case 'stats':
+      return <StatsScreen />
+    case 'how':
+      return <HowToPlay part={b} />
+    case 'settings':
+      return <Settings />
     default:
-      return <Inicio />
+      return <Home />
   }
 }
 
-class Red extends Component<{ children: ComponentChildren }, { fallo: boolean }> {
-  override state = { fallo: false }
-  static override getDerivedStateFromError = () => ({ fallo: true })
+class SafetyNet extends Component<{ children: ComponentChildren }, { failed: boolean }> {
+  override state = { failed: false }
+  static override getDerivedStateFromError = () => ({ failed: true })
   override componentDidCatch(e: unknown) {
     console.error(e)
   }
   override render() {
-    if (!this.state.fallo) return this.props.children
+    if (!this.state.failed) return this.props.children
     return (
-      <main class="pagina">
-        <h1>Algo falló en esta pantalla</h1>
-        <p>Recarga la página. Tus partidas guardadas no se pierden.</p>
-        <button type="button" class="boton fuerte" onClick={() => location.assign(location.href.split('#')[0]!)}>
-          Recargar
+      <main class="page">
+        <h1>{t.crash.title}</h1>
+        <p>{t.crash.help}</p>
+        <button type="button" class="button primary" onClick={() => location.assign(location.href.split('#')[0]!)}>
+          {t.common.reload}
         </button>
       </main>
     )
@@ -105,12 +111,13 @@ class Red extends Component<{ children: ComponentChildren }, { fallo: boolean }>
 }
 
 export function App() {
+  useLanguage()
   return (
-    <Red>
-      <ConAyudas>
-        <Pantalla />
-        <Anuncios />
-      </ConAyudas>
-    </Red>
+    <SafetyNet>
+      <HintsProvider>
+        <Screen />
+        <Announcer />
+      </HintsProvider>
+    </SafetyNet>
   )
 }
